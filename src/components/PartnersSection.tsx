@@ -77,7 +77,6 @@ const PartnersSection = () => (
             </div>
           </div>
         </div>
-        <p className="mt-4 hidden text-center text-xs text-muted-foreground [@media(hover:hover)]:block">Hover over the logos to pause the scroll.</p>
       </div>
     </div>
   </section>
