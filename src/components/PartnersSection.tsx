@@ -29,6 +29,12 @@ const clients = [
   { src: sinohydro, alt: "Sinohydro" },
 ];
 
+const ClientLogo = ({ src, alt }: { src: string; alt: string }) => (
+  <div className="flex h-24 w-48 shrink-0 items-center justify-center rounded-lg border border-border bg-brand-surface p-4 shadow-card transition-shadow hover:shadow-elevated">
+    <img src={src} alt={alt} loading="eager" decoding="async" className="max-h-14 w-auto object-contain" />
+  </div>
+);
+
 const PartnersSection = () => (
   <section id="partners" className="py-24 bg-muted/30 border-y border-border">
     <div className="container">
@@ -53,13 +59,25 @@ const PartnersSection = () => (
 
       <div>
         <h3 className="text-center font-display font-semibold text-sm uppercase tracking-wider text-muted-foreground mb-6">Trusted by Leading Organizations</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 items-center">
-          {clients.map((c) => (
-            <div key={c.alt} className="flex items-center justify-center bg-brand-surface rounded-lg p-4 h-24 shadow-card border border-border hover:shadow-elevated transition-shadow">
-              <img src={c.src} alt={c.alt} loading="lazy" className="max-h-14 w-auto object-contain" />
+        <div className="marquee-viewport marquee-mask relative overflow-hidden">
+          <div className="marquee-track flex w-max animate-marquee py-2">
+            <div className="flex">
+              {clients.map((c) => (
+                <div key={c.alt} className="px-3">
+                  <ClientLogo src={c.src} alt={c.alt} />
+                </div>
+              ))}
             </div>
-          ))}
+            <div className="flex" aria-hidden="true">
+              {clients.map((c) => (
+                <div key={`dup-${c.alt}`} className="px-3">
+                  <ClientLogo src={c.src} alt="" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+        <p className="mt-4 hidden text-center text-xs text-muted-foreground [@media(hover:hover)]:block">Hover over the logos to pause the scroll.</p>
       </div>
     </div>
   </section>
