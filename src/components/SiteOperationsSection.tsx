@@ -22,6 +22,9 @@ import crbcQuarryVisit from "@/assets/site-crbc-quarry-visit.jpg";
 import crbcMvPole from "@/assets/site-crbc-mv-pole.jpg";
 import crbcLineStringing from "@/assets/site-crbc-line-stringing.jpg";
 import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
+import rentcoTransformer from "@/assets/rentco-transformer.jpeg.asset.json";
+import rentcoInstallation from "@/assets/rentco-installation.jpeg.asset.json";
+import rentcoTeam from "@/assets/rentco-team.jpeg.asset.json";
 
 type SiteOperation = {
   client: string;
@@ -161,6 +164,26 @@ const operations: SiteOperation[] = [
       {
         src: crbcQuarryVisit,
         alt: "African Energy Hub Ltd supervisors on site during the October inspection of the Bugesera CRBC Quarry MV line works",
+      },
+    ],
+  },
+  {
+    client: "RENTCO AFRICA EV Charging Project",
+    caption: "Powering Electric Mobility in Gahanga, Kigali",
+    desc: "Currently ongoing, the project involves the supply, delivery, installation, and connection of two 120 kW DC EV chargers for RENTCO AFRICA (RWANDA) LIMITED in Gahanga, Kicukiro District, Kigali. African Energy Hub is also supplying a 630 kVA transformer to support the charging infrastructure. The team is progressing with the electrical connection of the EV chargers, alongside the associated power infrastructure works.",
+    period: "November 2026",
+    photos: [
+      {
+        src: rentcoTransformer.url,
+        alt: "Transformer and electrical control cabinet at the RENTCO AFRICA EV charging project in Gahanga, Kigali",
+      },
+      {
+        src: rentcoInstallation.url,
+        alt: "African Energy Hub technicians working on transformer connections at the RENTCO AFRICA charging infrastructure site",
+      },
+      {
+        src: rentcoTeam.url,
+        alt: "African Energy Hub team progressing electrical infrastructure works at the RENTCO AFRICA project in Gahanga",
       },
     ],
   },
