@@ -25,6 +25,11 @@ import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
 import rentcoTransformer from "@/assets/rentco-transformer.jpeg.asset.json";
 import rentcoInstallation from "@/assets/rentco-installation.jpeg.asset.json";
 import rentcoTeam from "@/assets/rentco-team.jpeg.asset.json";
+import ecoAfter from "@/assets/ecoride-after_finalizing_charging_station_at_MTN_nyarutaram.jpeg.asset.json";
+import ecoBefore from "@/assets/ecoride-nyarutarama_before_setting_ev_charger.jpeg.asset.json";
+import ecoNyaru1 from "@/assets/ecoride-nyarutarama1.jpeg.asset.json";
+import ecoNyaru from "@/assets/ecoride-nyarutarama.jpeg.asset.json";
+import ecoRemera from "@/assets/ecoride-remera.jpeg.asset.json";
 
 type SiteOperation = {
   client: string;
@@ -185,6 +190,19 @@ const operations: SiteOperation[] = [
         src: rentcoTeam.url,
         alt: "African Energy Hub team progressing electrical infrastructure works at the RENTCO AFRICA project in Gahanga",
       },
+    ],
+  },
+  {
+    client: "EcoRides Kigali Ltd EV Charging Projects",
+    caption: "Expanding EV Charging Across Kigali",
+    desc: "AEH is undertaking the installation and connection of EV charging infrastructure for ECORIDE RWANDA at two locations in Kigali: MTN Headquarters, Nyarutarama, and MTN Remera. The project involves installing and connecting two 120 kW DC EV chargers, with one charger at each location.",
+    period: "December 2026",
+    photos: [
+      { src: ecoAfter.url, alt: "Completed EV charging station at MTN Headquarters, Nyarutarama, installed by African Energy Hub" },
+      { src: ecoBefore.url, alt: "MTN Nyarutarama site before setting the EV charger" },
+      { src: ecoNyaru1.url, alt: "African Energy Hub works on the EV charger installation at MTN Nyarutarama" },
+      { src: ecoNyaru.url, alt: "EV charging infrastructure works at MTN Headquarters, Nyarutarama" },
+      { src: ecoRemera.url, alt: "EV charger installation at MTN Remera for ECORIDE RWANDA" },
     ],
   },
 ];
