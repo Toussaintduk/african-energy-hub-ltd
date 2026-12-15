@@ -1,32 +1,25 @@
-import { Target, Eye } from "lucide-react";
+import siteImage from "@/assets/about-company.jpeg";
+import { ArrowDown } from "lucide-react";
 
 const AboutSection = () => (
-  <section id="about" className="py-24 bg-background">
+  <section id="about" className="border-b border-border py-24 md:py-32">
     <div className="container">
-      <div className="max-w-3xl mx-auto text-center mb-16">
-        <span className="text-primary font-semibold text-sm uppercase tracking-wider">About Us</span>
-        <h2 className="text-3xl md:text-4xl font-display font-bold mt-3 mb-6">Reliable Energy Solutions in Rwanda</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
-          <strong className="text-foreground">African Energy Hub Ltd</strong> is a Rwandan-registered company, officially registered with the Rwanda Development Board (RDB), specializing in the supply, installation, and maintenance of electrical infrastructure and power equipment across Low Voltage (LV) to High Voltage (HV) systems, as well as EV charging station infrastructure and installation. With over two years of industry experience, we serve public institutions, private organizations, and individuals across Rwanda, delivering reliable, safe, and efficient energy solutions.
-        </p>
-        <p className="text-muted-foreground text-base leading-relaxed mt-5">
-          The company is <span className="font-semibold text-foreground">certified by the Rwanda Utilities Regulatory Authority (RURA) under Category C in Electrical Installation</span>. Our projects are led by <a href="#team" className="text-primary hover:underline">professionals registered with the Institute of Engineering Rwanda (IER)</a>, upholding high standards of quality, safety, and regulatory compliance.
-        </p>
-      </div>
-      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        <div className="bg-card rounded-xl p-8 shadow-card border border-border">
-          <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center mb-5">
-            <Target className="h-6 w-6 text-primary-foreground" />
+      <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="overflow-hidden bg-muted"><img src={siteImage} alt="African Energy Hub team during a company project visit" loading="lazy" className="aspect-[4/5] h-full w-full object-cover" /></div>
+        <div>
+          <div className="flex items-start justify-between gap-4">
+            <h2 className="font-display text-[clamp(4rem,9vw,8.5rem)] font-light leading-none tracking-[-0.065em]">About Us</h2>
+            <span className="mt-3 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-muted-foreground/50"><ArrowDown className="h-4 w-4" /></span>
           </div>
-          <h3 className="font-display font-bold text-xl mb-3">Our Mission</h3>
-          <p className="text-muted-foreground leading-relaxed">To supply high-quality electrical materials and provide professional installation services that ensure safety, efficiency, and reliability in electrical power systems.</p>
-        </div>
-        <div className="bg-card rounded-xl p-8 shadow-card border border-border">
-          <div className="w-12 h-12 bg-gradient-warm rounded-lg flex items-center justify-center mb-5">
-            <Eye className="h-6 w-6 text-secondary-foreground" />
+          <p className="mt-14 text-2xl font-light uppercase leading-tight text-muted-foreground md:text-4xl">Reliable energy solutions built in Rwanda.</p>
+          <div className="mt-10 grid gap-8 text-sm leading-7 text-foreground/90 md:grid-cols-2">
+            <p>African Energy Hub Ltd is a Rwandan-registered company under the Rwanda Development Board, specializing in the supply, installation and maintenance of electrical infrastructure across Low Voltage to High Voltage systems and EV charger installation.</p>
+            <p>Our RURA Category C certification and IER-registered professionals support safe, compliant project delivery for public institutions, private organizations and individuals across Rwanda.</p>
           </div>
-          <h3 className="font-display font-bold text-xl mb-3">Our Vision</h3>
-          <p className="text-muted-foreground leading-relaxed">To become a leading provider of reliable electrical materials and installation services in Rwanda and across the East African region.</p>
+          <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-7 text-sm">
+            <div><span className="block text-muted-foreground">Mission</span><strong className="mt-2 block font-medium">Safety, efficiency and reliability.</strong></div>
+            <div><span className="block text-muted-foreground">Vision</span><strong className="mt-2 block font-medium">Leading energy infrastructure in East Africa.</strong></div>
+          </div>
         </div>
       </div>
     </div>

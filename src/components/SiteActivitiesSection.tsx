@@ -164,12 +164,12 @@ const SiteActivitiesSection = () => {
                     className="w-full h-full object-cover object-center motion-safe:group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   {/* Permanent gradient for legibility */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-energy-dark/95 via-energy-dark/40 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
                   {/* Accent bar */}
                   <div className="absolute left-0 top-0 h-full w-1 bg-secondary scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-500" />
-                  <span className="absolute top-3 right-3 rounded-md bg-secondary/80 p-2 text-secondary-foreground"><Expand className="h-4 w-4" /></span>
+                  <span className="absolute top-3 right-3 rounded-md bg-black/65 p-2 text-white"><Expand className="h-4 w-4" /></span>
                   <span className="absolute inset-x-0 bottom-0 p-4">
-                    <span className="block text-sm md:text-base font-semibold text-primary-foreground leading-snug drop-shadow-lg">
+                    <span className="block text-sm md:text-base font-semibold leading-snug text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.95)]">
                       {p.alt}
                     </span>
                   </span>

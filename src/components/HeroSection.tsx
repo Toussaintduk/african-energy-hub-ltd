@@ -1,67 +1,37 @@
-import heroImage from "@/assets/hero-energy.jpg";
-import slide2 from "@/assets/hero-slide-2.jpg";
-import slide3 from "@/assets/hero-slide-3.webp";
-import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-const slides = [
-  { src: heroImage, alt: "Energy infrastructure at sunset", pos: "center" },
-  { src: slide3, alt: "African Energy Hub team on site", pos: "center" },
-  { src: slide2, alt: "African Energy Hub technicians with company vehicle", pos: "center 55%" },
-];
+// Light pulses travel along the hero grid lines; `line` is the grid line each one follows.
+const GRID = 72;
+const pulses = [
+  { axis: "x", line: 2, duration: 9, delay: 0 },
+  { axis: "x", line: 9, duration: 11, delay: 3 },
+  { axis: "x", line: 11, duration: 8, delay: 6 },
+  { axis: "y", line: 2, duration: 8, delay: 1.5 },
+  { axis: "y", line: 4, duration: 10, delay: 5 },
+  { axis: "y", line: 17, duration: 9, delay: 4 },
+] as const;
 
-const HeroSection = () => {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => setI((v) => (v + 1) % slides.length), 6000);
-    return () => clearTimeout(t);
-  }, [i]);
-  return (
-  <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
-    <div className="absolute inset-0 bg-energy-dark">
-      <AnimatePresence>
-        <motion.img
-          key={i}
-          src={slides[i].src}
-          alt={slides[i].alt}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: slides[i].pos }}
-          initial={{ opacity: 0, scale: 1.12 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ opacity: { duration: 1.4, ease: "easeInOut" }, scale: { duration: 7, ease: "easeOut" } }}
-        />
-      </AnimatePresence>
-      <div className="absolute inset-0 bg-energy-dark/70" />
-    </div>
-    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-      {slides.map((_, n) => (
-        <button key={n} aria-label={`Show background ${n + 1}`} onClick={() => setI(n)}
-          className={`h-2 rounded-full transition-all duration-500 ${n === i ? "w-8 bg-primary" : "w-2 bg-primary-foreground/50 hover:bg-primary-foreground"}`} />
+const HeroSection = () => (
+  <section id="home" className="relative flex min-h-screen items-center overflow-hidden border-b border-border pt-20">
+    <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(hsl(var(--border))_1px,transparent_1px),linear-gradient(90deg,hsl(var(--border))_1px,transparent_1px)] [background-size:72px_72px]" />
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {pulses.map(pulse => (
+        <span key={`${pulse.axis}-${pulse.line}`} className={`live-pulse live-pulse-${pulse.axis}`} style={{ [pulse.axis === "x" ? "top" : "left"]: pulse.line * GRID - 1, animationDuration: `${pulse.duration}s`, animationDelay: `${pulse.delay}s` }} />
       ))}
     </div>
-    <div className="container relative z-10 py-20">
-      <div className="max-w-2xl">
-        <span className="inline-block bg-gradient-warm text-primary-foreground px-4 py-1.5 rounded-full text-sm font-semibold mb-6 animate-fade-up">Quick Energy Service Delivery</span>
-        <h1 className="text-4xl md:text-6xl font-display font-bold text-primary-foreground leading-tight mb-6 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          African Energy Hub Powering Rwanda's <span className="text-primary-foreground">Energy Future</span>
-        </h1>
-        <p className="text-lg text-primary-foreground/80 mb-8 max-w-lg animate-fade-up" style={{ animationDelay: "0.2s" }}>
-          African Energy Hub Ltd delivers professional supply, installation, and maintenance of LV–HV electrical materials and power equipment, with specialized expertise in EV charging station infrastructure and installation, serving public institutions, private organizations, and individuals across Rwanda
-        </p>
-        <div className="flex flex-wrap gap-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-          <a href="#services" className="bg-gradient-primary text-primary-foreground px-8 py-3.5 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity">
-            Our Services <ArrowRight className="h-4 w-4" />
-          </a>
-          <a href="#contact" className="border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-semibold hover:bg-primary-foreground/10 transition-colors">
-            Contact Us
-          </a>
-        </div>
+    <div className="container relative z-10 flex min-h-[calc(100vh-5rem)] flex-col justify-center py-16">
+      <p className="mb-8 text-center text-xs uppercase tracking-[0.28em] text-foreground/70">Electrical infrastructure · Rwanda</p>
+      <h1 className="mx-auto max-w-7xl text-center font-display text-[clamp(4rem,10vw,10rem)] font-light leading-[0.84] tracking-[-0.075em] text-foreground">Powering Rwanda's energy future</h1>
+      <p className="mx-auto mt-10 max-w-4xl text-center text-base font-light leading-relaxed text-foreground/75 md:text-xl">African Energy Hub Ltd is a Rwandan-registered company under the Rwanda Development Board, specializing in the supply, installation and maintenance of electrical infrastructure across Low Voltage to High Voltage systems and EV charger installation.</p>
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="#operations" className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80">Explore our work <ArrowUpRight className="h-4 w-4" /></a>
+        <a href="#services" className="inline-flex items-center rounded-full bg-muted px-7 py-3 text-sm font-medium text-foreground transition-colors hover:bg-border">Our services</a>
+      </div>
+      <div className="mt-auto flex justify-center pt-16 text-xs text-muted-foreground">
+        <a href="#about" aria-label="Scroll to About Us" className="grid h-11 w-11 place-items-center rounded-full border border-muted-foreground/50 transition-colors hover:border-foreground hover:text-foreground"><ArrowDown className="h-4 w-4" /></a>
       </div>
     </div>
   </section>
-  );
-};
+);
 
 export default HeroSection;

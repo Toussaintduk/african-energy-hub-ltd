@@ -22,19 +22,13 @@ import crbcQuarryVisit from "@/assets/site-crbc-quarry-visit.jpg";
 import crbcMvPole from "@/assets/site-crbc-mv-pole.jpg";
 import crbcLineStringing from "@/assets/site-crbc-line-stringing.jpg";
 import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
-import rentcoTransformer from "@/assets/rentco-transformer.jpeg.asset.json";
-import rentcoInstallation from "@/assets/rentco-installation.jpeg.asset.json";
-import rentcoTeam from "@/assets/rentco-team.jpeg.asset.json";
-import ecoAfter from "@/assets/ecoride-after_finalizing_charging_station_at_MTN_nyarutaram.jpeg.asset.json";
-import ecoBefore from "@/assets/ecoride-nyarutarama_before_setting_ev_charger.jpeg.asset.json";
-import ecoNyaru1 from "@/assets/ecoride-nyarutarama1.jpeg.asset.json";
-import ecoNyaru from "@/assets/ecoride-nyarutarama.jpeg.asset.json";
-import ecoRemera from "@/assets/ecoride-remera.jpeg.asset.json";
-import ecoFleetStation from "@/assets/ecofleet-gahanga-station.jpeg.asset.json";
-import ecoFleetInstallation from "@/assets/ecofleet-gahanga-installation.jpeg.asset.json";
-import abundioWorks from "@/assets/abundio-charging-hub-works.jpeg.asset.json";
-import abundioMvLine from "@/assets/abundio-medium-voltage-line.jpeg.asset.json";
-import abundioCanopy from "@/assets/abundio-solar-canopy.jpeg.asset.json";
+import profileRentco from "@/assets/profile-rentco.jpg";
+import profileEcofleet from "@/assets/profile-ecofleet.jpg";
+import profileEcorideNyarutarama from "@/assets/profile-ecoride-nyarutarama.jpg";
+import profileEcorideRemera from "@/assets/profile-ecoride-remera.jpg";
+import profileAbundioHub from "@/assets/profile-abundio-hub.jpg";
+import profileAbundioGrid from "@/assets/profile-abundio-grid.jpg";
+import profileAbundioCanopy from "@/assets/profile-abundio-canopy.jpg";
 
 type SiteOperation = {
   client: string;
@@ -130,22 +124,22 @@ const operations: SiteOperation[] = [
     ],
   },
   {
-    client: "EV Charging Infrastructure – Inkundamahoro Site",
+    client: "EV Charging Infrastructure – Kunkundamahoro Site",
     caption: "Supply and Installation of EV Charging Infrastructure",
-    desc: "In collaboration with Eco-Chargelink Ltd, African Energy Hub Ltd completed the installation of electric vehicle (EV) charging infrastructure at the Inkundamahoro site. The project involved the supply and installation of a 400 kVA transformer and two 120 kW EV charging stations. This initiative supports the expansion of Rwanda's EV charging network and reinforces our commitment to accelerating sustainable electric mobility across the country.",
+    desc: "In collaboration with Eco-Chargelink Ltd, African Energy Hub Ltd completed the installation of electric vehicle (EV) charging infrastructure at the Kunkundamahoro site. The project involved the supply and installation of a 400 kVA transformer and two 120 kW EV charging stations. This initiative supports the expansion of Rwanda's EV charging network and reinforces our commitment to accelerating sustainable electric mobility across the country.",
     period: "October 2026",
     photos: [
       {
         src: inkundamahoroWork,
-        alt: "African Energy Hub Ltd technician in a high-visibility vest terminating the DC charger controller and protection devices inside an open EV charger cabinet at the Inkundamahoro site",
+        alt: "African Energy Hub Ltd technician in a high-visibility vest terminating the DC charger controller and protection devices inside an open EV charger cabinet at the Kunkundamahoro site",
       },
       {
         src: inkundamahoroCrew,
-        alt: "Two African Energy Hub Ltd technicians wiring open EV charging cabinets and grounding cables at the Inkundamahoro site",
+        alt: "Two African Energy Hub Ltd technicians wiring open EV charging cabinets and grounding cables at the Kunkundamahoro site",
       },
       {
         src: inkundamahoroStation,
-        alt: "Completed EV charging station at the Inkundamahoro site with DC fast chargers under a canopy and electric vehicles charging",
+        alt: "Completed EV charging station at the Kunkundamahoro site with DC fast chargers under a canopy and electric vehicles charging",
       },
     ],
   },
@@ -182,30 +176,14 @@ const operations: SiteOperation[] = [
     caption: "Powering Electric Mobility in Gahanga, Kigali",
     desc: "Currently ongoing, the project involves the supply, delivery, installation, and connection of two 120 kW DC EV chargers for RENTCO AFRICA (RWANDA) LIMITED in Gahanga, Kicukiro District, Kigali. African Energy Hub is also supplying a 630 kVA transformer to support the charging infrastructure. The team is progressing with the electrical connection of the EV chargers, alongside the associated power infrastructure works.",
     period: "November 2026",
-    photos: [
-      {
-        src: rentcoTransformer.url,
-        alt: "Transformer and electrical control cabinet at the RENTCO AFRICA EV charging project in Gahanga, Kigali",
-      },
-      {
-        src: rentcoInstallation.url,
-        alt: "African Energy Hub technicians working on transformer connections at the RENTCO AFRICA charging infrastructure site",
-      },
-      {
-        src: rentcoTeam.url,
-        alt: "African Energy Hub team progressing electrical infrastructure works at the RENTCO AFRICA project in Gahanga",
-      },
-    ],
+    photos: [{ src: profileRentco, alt: "African Energy Hub technicians connecting the transformer at the RENTCO AFRICA EV charging project in Gahanga" }],
   },
   {
     client: "EcoFleet EV Charging Station – Gahanga",
     caption: "",
     desc: "African Energy Hub is undertaking the installation of a 120 kW DC EV charging station for EcoFleet at Gahanga Station. The project also includes the supply of 630 kVA and 400 kVA transformers to support the charging station and future capacity expansion.",
     period: "November 2026",
-    photos: [
-      { src: ecoFleetStation.url, alt: "EcoFleet EV charging station and transformer infrastructure at Gahanga Station" },
-      { src: ecoFleetInstallation.url, alt: "African Energy Hub team working on EV charging infrastructure at the EcoFleet Gahanga Station" },
-    ],
+    photos: [{ src: profileEcofleet, alt: "African Energy Hub team installing EV charging infrastructure at the EcoFleet Gahanga Station" }],
   },
   {
     client: "EcoRides Kigali Ltd EV Charging Projects",
@@ -213,11 +191,8 @@ const operations: SiteOperation[] = [
     desc: "AEH is undertaking the installation and connection of EV charging infrastructure for ECORIDE RWANDA at two locations in Kigali: MTN Headquarters, Nyarutarama, and MTN Remera. The project involves installing and connecting two 120 kW DC EV chargers, with one charger at each location.",
     period: "December 2026",
     photos: [
-      { src: ecoAfter.url, alt: "Completed EV charging station at MTN Headquarters, Nyarutarama, installed by African Energy Hub" },
-      { src: ecoBefore.url, alt: "MTN Nyarutarama site before setting the EV charger" },
-      { src: ecoNyaru1.url, alt: "African Energy Hub works on the EV charger installation at MTN Nyarutarama" },
-      { src: ecoNyaru.url, alt: "EV charging infrastructure works at MTN Headquarters, Nyarutarama" },
-      { src: ecoRemera.url, alt: "EV charger installation at MTN Remera for ECORIDE RWANDA" },
+      { src: profileEcorideNyarutarama, alt: "EV charging station installed for EcoRides at MTN Headquarters, Nyarutarama" },
+      { src: profileEcorideRemera, alt: "EcoRides EV charging site prepared at MTN Remera" },
     ],
   },
   {
@@ -226,9 +201,9 @@ const operations: SiteOperation[] = [
     desc: "We are currently developing the electrical infrastructure for the Abundio Energy Africa EV Charging Hub in Rugando. The ongoing works include the installation of 15 kV compact substations, approximately 120 metres of medium-voltage line, transformers and associated distribution equipment. The project also incorporates solar energy to support the charging facility.\n\nThe hub is expected to feature 10 EV charging units, including high-capacity DC fast chargers of up to 480 kW. Our team is currently on site carrying out the electrical connections for the EV charging equipment as work on the project continues.",
     period: "December 2026",
     photos: [
-      { src: abundioWorks.url, alt: "Team carrying out electrical infrastructure works beneath the solar canopy at the Abundio Energy Africa EV Charging Hub in Rugando" },
-      { src: abundioMvLine.url, alt: "Medium-voltage line and electrical infrastructure under construction at the Abundio Energy Africa project in Rugando" },
-      { src: abundioCanopy.url, alt: "Solar canopy and charging hub construction at the Abundio Energy Africa site in Rugando, Kicukiro" },
+      { src: profileAbundioHub, alt: "Electrical works beneath the solar canopy at the Abundio Energy Africa EV Charging Hub" },
+      { src: profileAbundioGrid, alt: "Medium-voltage power infrastructure at the Abundio Energy Africa hub in Rugando" },
+      { src: profileAbundioCanopy, alt: "Solar canopy construction at the Abundio Energy Africa EV Charging Hub" },
     ],
   },
 ];
@@ -339,7 +314,7 @@ const PhotoShow = ({ op }: { op: SiteOperation }) => {
 };
 
 const SiteOperationsSection = () => (
-  <section id="operations" className="py-24 bg-background scroll-mt-24">
+  <section id="operations" className="py-24 scroll-mt-24">
     <div className="container">
       <div className="text-center mb-14">
         <span className="text-primary font-semibold text-sm uppercase tracking-wider">

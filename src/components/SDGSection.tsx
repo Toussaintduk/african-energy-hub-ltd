@@ -19,7 +19,7 @@ const rwandaGoals = [
 ];
 
 const SDGSection = () => (
-  <section id="sdg" className="py-24 bg-background">
+  <section id="sdg" className="py-24">
     <div className="container">
       {/* SDG Alignment */}
       <div className="text-center mb-16">

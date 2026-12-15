@@ -1,3 +1,5 @@
+import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import rura from "@/assets/partner-rura.png";
 import ier from "@/assets/partner-ier.png";
 import regEucl from "@/assets/partner-reg-eucl.png";
@@ -10,14 +12,16 @@ import vplus from "@/assets/partner-vplus.png";
 import avocadoOil from "@/assets/partner-avocado-oil.png";
 import spiro from "@/assets/partner-spiro.png";
 import sinohydro from "@/assets/partner-sinohydro.png";
-import rdb from "@/assets/credential-rdb.png.asset.json";
-import ecofleet from "@/assets/partner-ecofleet.png.asset.json";
-import ecorides from "@/assets/partner-ecorides-kigali.png.asset.json";
+import rdb from "@/assets/rdb-logo.webp";
+import abundio from "@/assets/partner-abundio.png";
+import ecofleet from "@/assets/partner-ecofleet.png";
+import ecorides from "@/assets/partner-ecorides.png";
+import rentco from "@/assets/partner-rentco.png";
 
 const certifications = [
   { src: rura, alt: "Rwanda Utilities Regulatory Authority (RURA)" },
   { src: ier, alt: "Institute of Engineering Rwanda (IER)" },
-  { src: rdb.url, alt: "Rwanda Development Board (RDB)" },
+  { src: rdb, alt: "Rwanda Development Board (RDB)" },
 ];
 
 const clients = [
@@ -29,63 +33,59 @@ const clients = [
   { src: gorillaFeeds, alt: "Gorilla Feed" },
   { src: vplus, alt: "V Plus Packaging Industries" },
   { src: avocadoOil, alt: "Avocado Oil Industries" },
-  { src: spiro, alt: "SpirO" },
+  { src: spiro, alt: "Spiro" },
   { src: sinohydro, alt: "Sinohydro" },
-  { src: ecofleet.url, alt: "EcoFleet Solutions" },
-  { src: ecorides.url, alt: "EcoRides Kigali" },
+  { src: ecofleet, alt: "EcoFleet Solutions" },
+  { src: ecorides, alt: "EcoRides Kigali" },
+  { src: rentco, alt: "RentCo Africa" },
+  { src: abundio, alt: "Abundio Energy Africa" },
 ];
 
-const ClientLogo = ({ src, alt }: { src: string; alt: string }) => (
-  <div className="flex h-24 w-48 shrink-0 items-center justify-center rounded-lg border border-border bg-brand-surface p-4 shadow-card transition-shadow hover:shadow-elevated">
-    <img src={src} alt={alt} loading="eager" decoding="async" className="max-h-14 max-w-full w-auto object-contain" />
-  </div>
-);
+const PartnersSection = () => {
+  const [offset, setOffset] = useState(0);
+  const reducedMotion = useReducedMotion();
 
-const PartnersSection = () => (
-  <section id="partners" className="py-24 bg-muted/30 border-y border-border">
-    <div className="container">
-      <div className="max-w-3xl mx-auto text-center mb-12">
-        <span className="text-primary font-semibold text-sm uppercase tracking-wider">Credentials & Clients</span>
-        <h2 className="text-3xl md:text-4xl font-display font-bold mt-3 mb-4">Certified & Trusted</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
-          Officially licensed and proudly serving Rwanda's most established organizations.
-        </p>
-      </div>
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => setOffset(value => (value + 1) % clients.length), 4200);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
 
-      <div className="mb-14">
-        <h3 className="text-center font-display font-semibold text-sm uppercase tracking-wider text-muted-foreground mb-6">Our Certifications</h3>
-        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14">
-          {certifications.map((c) => (
-            <div key={c.alt} className="flex items-center justify-center bg-brand-surface rounded-lg p-4 h-28 md:h-32 w-44 md:w-52 shadow-card border border-border hover:shadow-elevated transition-shadow">
-              <img src={c.src} alt={c.alt} loading="lazy" className="max-h-full max-w-full object-contain" />
-            </div>
-          ))}
+  const orderedClients = useMemo(() => [...clients.slice(offset), ...clients.slice(0, offset)], [offset]);
+
+  return (
+    <section id="partners" className="border-y border-border bg-muted/30 py-24">
+      <div className="container">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-wider text-primary">Credentials & Clients</span>
+          <h2 className="mt-3 mb-4 font-display text-3xl font-bold md:text-4xl">Certified & Trusted</h2>
+          <p className="text-lg leading-relaxed text-muted-foreground">Officially licensed and proudly serving Rwanda's most established organizations.</p>
         </div>
-      </div>
 
-      <div>
-        <h3 className="text-center font-display font-semibold text-sm uppercase tracking-wider text-muted-foreground mb-6">Trusted by Leading Organizations</h3>
-        <div className="marquee-viewport marquee-mask relative overflow-hidden">
-          <div className="marquee-track flex w-max animate-marquee py-2">
-            <div className="flex">
-              {clients.map((c) => (
-                <div key={c.alt} className="px-3">
-                  <ClientLogo src={c.src} alt={c.alt} />
-                </div>
-              ))}
-            </div>
-            <div className="flex" aria-hidden="true">
-              {clients.map((c) => (
-                <div key={`dup-${c.alt}`} className="px-3">
-                  <ClientLogo src={c.src} alt="" />
-                </div>
-              ))}
-            </div>
+        <div className="mb-16">
+          <h3 className="mb-6 text-center font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">Our Certifications</h3>
+          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
+            {certifications.map(item => (
+              <div key={item.alt} className="flex h-28 w-44 items-center justify-center border border-border bg-white p-4 md:h-32 md:w-52">
+                <img src={item.src} alt={item.alt} loading="lazy" className="max-h-full max-w-full object-contain" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="mb-8 font-display text-2xl font-light md:text-4xl">Trusted by Leading Organizations</h3>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" aria-live="off">
+            {orderedClients.map(item => (
+              <motion.div key={item.alt} layout transition={{ type: "spring", stiffness: 170, damping: 24 }} className="flex h-28 items-center justify-center border border-border bg-white p-4 sm:h-32 md:h-36">
+                <img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="max-h-20 max-w-full object-contain" />
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default PartnersSection;

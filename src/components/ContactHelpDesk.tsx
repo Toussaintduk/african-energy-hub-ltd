@@ -1,40 +1,30 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Mail, MessageCircle, Phone, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Mail, MessageCircle, Phone, X } from "lucide-react";
 
 const ContactHelpDesk = () => {
   const [open, setOpen] = useState(false);
-  const [greeting, setGreeting] = useState(true);
   const reducedMotion = useReducedMotion();
 
   return (
     <aside className="fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6" aria-label="Contact help desk">
       <AnimatePresence>
-        {open ? (
-          <motion.div key="help" id="contact-help-panel" initial={{ opacity: 0, y: reducedMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="w-[min(340px,calc(100vw-32px))] overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-elevated">
-            <div className="flex items-center justify-between gap-3 bg-secondary px-5 py-4 text-secondary-foreground">
-              <div><p className="font-display font-semibold">African Energy Hub</p><p className="text-xs">Help desk</p></div>
-              <Button variant="ghost" size="icon" aria-label="Close help desk" onClick={() => setOpen(false)}><X /></Button>
+        {open && (
+          <motion.div id="contact-help-panel" initial={{ opacity: 0, y: reducedMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="w-[min(340px,calc(100vw-32px))] border border-border bg-background p-6 text-foreground shadow-elevated">
+            <div className="flex items-start justify-between gap-3">
+              <div><p className="text-xs uppercase tracking-[.2em] text-muted-foreground">Help desk</p><h2 className="mt-2 font-display text-2xl font-light">How can we help?</h2></div>
+              <button type="button" aria-label="Close help desk" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center rounded-full border border-border"><X className="h-4 w-4" /></button>
             </div>
-            <div className="space-y-4 p-5">
-              <h2 className="text-xl font-semibold">Welcome! 👋</h2>
-              <p className="text-sm text-muted-foreground">How can we help you with supply, installation or maintenance?</p>
-              <Button asChild className="w-full"><a href="#contact" onClick={() => setOpen(false)}>Contact our team <ArrowRight /></a></Button>
-              <div className="grid grid-cols-2 gap-2">
-                <Button asChild variant="outline"><a href="tel:+250788608320"><Phone /> Call us</a></Button>
-                <Button asChild variant="outline"><a href="mailto:africanenergyhub@gmail.com"><Mail /> Email us</a></Button>
-              </div>
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">Talk to our team about electrical supply, installation or maintenance.</p>
+            <a href="#contact" onClick={() => setOpen(false)} className="mt-6 flex items-center justify-between border-y border-border py-4 text-sm">Contact our team <ArrowUpRight className="h-4 w-4" /></a>
+            <div className="mt-5 grid grid-cols-2 gap-2 text-xs">
+              <a href="tel:+250788608320" className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5"><Phone className="h-3.5 w-3.5" />Call</a>
+              <a href="mailto:africanenergyhub@gmail.com" className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5"><Mail className="h-3.5 w-3.5" />Email</a>
             </div>
           </motion.div>
-        ) : greeting ? (
-          <motion.div key="welcome" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex w-[180px] items-center gap-1 rounded-lg border border-border bg-card p-2 text-card-foreground shadow-card sm:w-auto">
-            <Button variant="ghost" className="h-auto whitespace-normal px-2 text-left text-xs sm:text-sm" onClick={() => { setOpen(true); setGreeting(false); }}>👋 Welcome! Need help?</Button>
-            <Button variant="ghost" size="icon" aria-label="Dismiss welcome message" onClick={() => setGreeting(false)}><X /></Button>
-          </motion.div>
-        ) : null}
+        )}
       </AnimatePresence>
-      <Button size="icon" className="h-14 w-14 rounded-full shadow-elevated [&_svg]:size-6" aria-label={open ? "Hide help desk" : "Open help desk"} aria-expanded={open} aria-controls={open ? "contact-help-panel" : undefined} onClick={() => { setOpen(!open); setGreeting(false); }}><MessageCircle /></Button>
+      <button type="button" className="grid h-12 w-12 place-items-center rounded-full bg-foreground text-background shadow-elevated" aria-label={open ? "Hide help desk" : "Open help desk"} aria-expanded={open} aria-controls="contact-help-panel" onClick={() => setOpen(!open)}><MessageCircle className="h-5 w-5" /></button>
     </aside>
   );
 };

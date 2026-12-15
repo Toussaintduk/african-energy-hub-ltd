@@ -1,88 +1,50 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from "@/assets/logo-aeh.png";
-import ThemeToggle from "@/components/ThemeToggle";
+import logo from "@/assets/aeh-logo.jpeg";
+
+const links = [
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Projects", href: "#operations" },
+  { label: "Team", href: "#team" },
+];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const links = ["About", "Services", "Team", "SDG", "Contact"];
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-lg border-b border-border shadow-sm">
-      <div className="container flex items-center justify-between h-24">
-        <a href="#" className="flex items-center gap-3 font-display font-bold text-base lg:text-lg text-foreground">
-          <img src={logo} alt="African Energy Hub Ltd logo" width={96} height={96} className="h-20 w-20 md:h-24 md:w-24 object-contain" />
-          <span className="hidden sm:inline">African Energy Hub Ltd</span>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-xl">
+      <div className="container flex h-20 items-center justify-between">
+        <a href="#home" className="flex items-center gap-3 text-sm font-semibold tracking-tight text-foreground">
+          <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white">
+            <img src={logo} alt="African Energy Hub Ltd" width={40} height={40} className="h-full w-full object-contain" />
+          </span>
+          <span>African Energy Hub</span>
         </a>
-        <div className="hidden lg:flex items-center gap-4 lg:gap-6">
-          {links.map(l => (
-            <a key={l} href={`#${l.toLowerCase()}`} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">{l}</a>
-          ))}
-          <a href="#contact" className="bg-gradient-primary text-primary-foreground px-5 py-2 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity">Get a Quote</a>
+        <div className="hidden items-center gap-10 lg:flex">
+          {links.map(link => <a key={link.label} href={link.href} className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">{link.label}</a>)}
         </div>
-        <div className="flex items-center gap-3 ml-3">
-        <ThemeToggle />
-        <button onClick={() => setOpen(!open)} aria-label="Toggle menu" className="lg:hidden text-foreground">
-          <Menu className="h-6 w-6" />
-        </button>
-        </div>
+        <a href="#contact" className="hidden rounded-full bg-foreground px-6 py-2.5 text-xs font-medium text-background transition-opacity hover:opacity-80 lg:inline-flex">Contact</a>
+        <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground lg:hidden"><Menu className="h-5 w-5" /></button>
       </div>
-
       <AnimatePresence>
         {open && (
-          <motion.div
-            key="mobile-menu"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.4 }}
-            className="lg:hidden fixed inset-0 z-50 bg-background flex flex-col p-6 shadow-elevated"
-          >
-            <div className="flex justify-between items-center mb-8">
-              <span className="font-display font-bold text-lg flex items-center gap-3 text-foreground">
-                <img src={logo} alt="AEH Ltd" width={56} height={56} className="h-14 w-14 object-contain" />
-                African Energy Hub Ltd
-              </span>
-              <button onClick={() => setOpen(false)} aria-label="Close menu" className="text-foreground">
-                <X className="h-6 w-6" />
-              </button>
+          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="fixed inset-0 z-50 min-h-screen bg-background px-8 py-6 lg:hidden">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-semibold">African Energy Hub</span>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full border border-border"><X className="h-5 w-5" /></button>
             </div>
-            <div className="flex flex-col gap-6">
-              <div className="flex items-center justify-between text-foreground text-sm font-medium">
-                <span>Appearance</span>
-                <ThemeToggle />
-              </div>
-              {links.map((l, i) => (
-                <motion.a
-                  key={l}
-                  href={`#${l.toLowerCase()}`}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.06, duration: 0.35, ease: "easeOut" }}
-                  className="text-xl font-display font-semibold text-foreground hover:text-primary transition-colors"
-                >
-                  {l}
-                </motion.a>
+            <div className="mt-24 flex flex-col gap-7">
+              {links.map((link, index) => (
+                <motion.a key={link.label} href={link.href} onClick={() => setOpen(false)} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * .06 }} className="border-b border-border pb-5 font-display text-4xl font-light tracking-tight">{link.label}</motion.a>
               ))}
-              <motion.a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 + links.length * 0.06, duration: 0.35 }}
-                className="mt-4 bg-gradient-primary text-primary-foreground px-5 py-3 rounded-lg text-base font-semibold text-center hover:opacity-90 transition-opacity"
-              >
-                Get a Quote
-              </motion.a>
+              <a href="#contact" onClick={() => setOpen(false)} className="mt-4 inline-flex w-fit rounded-full bg-foreground px-7 py-3 text-sm text-background">Contact us</a>
             </div>
           </motion.div>
         )}

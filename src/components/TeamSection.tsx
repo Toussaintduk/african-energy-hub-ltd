@@ -1,96 +1,48 @@
-import teamManzi from "@/assets/team-manzi.jpeg";
-import teamMizero from "@/assets/team-mizero.jpeg";
-import teamDamour from "@/assets/team-damour.jpeg";
-import teamBimenyimana from "@/assets/team-bimenyimana.jpeg";
-import teamDukundimana from "@/assets/team-dukundimana.jpg";
 import { Mail, Phone } from "lucide-react";
+import teamManzi from "@/assets/team-manzi-cutout.webp";
+import teamMizero from "@/assets/team-mizero-cutout.webp";
+import teamDamour from "@/assets/team-damour-cutout.webp";
+import teamBimenyimana from "@/assets/team-bimenyimana-cutout.webp";
+import teamDukundimana from "@/assets/team-dukundimana-cutout.webp";
 
+// `frame` places each photo in its 5:6 card so that head size and eye line match across the team.
+// The source photos are cropped differently: re-tune these values when replacing a photo.
 const team = [
-  {
-    name: "MANZI Philibert",
-    role: "Chief Executive Officer",
-    img: teamManzi,
-    email: "manzi.philbert@gmail.com",
-    phone: "+250 788 644 271",
-    bio: "Visionary leader driving African Energy Hub's growth and strategic partnerships across Rwanda's energy sector.",
-    objectPosition: "center 20%",
-  },
-  {
-    name: "Jean D'Amour BAPFAKURERA",
-    role: "Chief Operations Officer",
-    img: teamDamour,
-    email: "damour015@gmail.com",
-    phone: "+250 788 795 516",
-    bio: "Oversees day-to-day operations and drives operational excellence across all business functions.",
-    objectPosition: "center 15%",
-  },
-  {
-    name: "MIZERO Theophile",
-    role: "Managing Director",
-    img: teamMizero,
-    email: "Mizerotheophile@gmail.com",
-    phone: "+250 788 608 320",
-    bio: "Leads company operations and strategic direction, ensuring excellence in every project we deliver.",
-    objectPosition: "center top",
-    objectFit: "contain" as const,
-  },
-  {
-    name: "Jean De Dieu BIMENYIMANA",
-    role: "Electrical Site Supervisor",
-    img: teamBimenyimana,
-    email: "bimenyimanajeandedieu070@gmail.com",
-    phone: "+250 788 936 847",
-    bio: "Supervises on-site electrical installations ensuring safety, quality, and timely project delivery.",
-    objectPosition: "center 15%",
-    objectFit: "contain" as const,
-  },
-  {
-    name: "DUKUNDIMANA Toussaint",
-    role: "Project Control Engineer",
-    img: teamDukundimana,
-    email: "dukundesaint@gmail.com",
-    phone: "+250 790 466 267",
-    bio: "Plans, monitors and controls project schedules, costs and quality to ensure on-time, on-budget delivery.",
-    objectPosition: "center 30%",
-  },
+  { name: "MANZI Philibert", role: "Chief Executive Officer", bio: "Visionary leader driving African Energy Hub's growth and strategic partnerships across Rwanda's energy sector.", email: "manzi.philbert@gmail.com", phone: "+250 788 644 271", image: teamManzi, frame: { width: "100%", left: "0%", top: "15%" } },
+  { name: "Jean D'Amour BAPFAKURERA", role: "Chief Operations Officer", bio: "Oversees day-to-day operations and drives operational excellence across all business functions.", email: "damour015@gmail.com", phone: "+250 788 795 516", image: teamDamour, frame: { width: "120%", left: "-13.7%", top: "10.8%" } },
+  { name: "MIZERO Theophile", role: "Managing Director", bio: "Leads company operations and strategic direction, ensuring excellence in every project we deliver.", email: "Mizerotheophile@gmail.com", phone: "+250 788 608 320", image: teamMizero, frame: { width: "117%", left: "-17%", top: "15.3%" } },
+  { name: "Jean De Dieu BIMENYIMANA", role: "Electrical Site Supervisor", bio: "Supervises on-site electrical installations, ensuring safety, quality and timely project delivery.", email: "bimenyimanajeandedieu070@gmail.com", phone: "+250 788 936 847", image: teamBimenyimana, frame: { width: "100%", left: "0%", top: "3.4%" } },
+  { name: "DUKUNDIMANA Toussaint", role: "Project Control Engineer", bio: "Plans, monitors and controls project schedules, costs and quality for on-time, on-budget delivery.", email: "dukundesaint@gmail.com", phone: "+250 790 466 267", image: teamDukundimana, frame: { width: "110%", left: "-6.7%", top: "7.3%" } },
 ];
 
 const TeamSection = () => (
-  <section id="team" className="py-24 bg-muted/50">
+  <section id="team" className="border-b border-border py-24 md:py-32">
     <div className="container">
-      <div className="text-center mb-16">
-        <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our People</span>
-        <h2 className="text-3xl md:text-4xl font-display font-bold mt-3">Meet the Team</h2>
-        <p className="text-muted-foreground mt-4 max-w-xl mx-auto">Dedicated professionals committed to powering Rwanda's energy future.</p>
+      <div className="mb-16 grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p className="text-xs uppercase tracking-[.25em] text-muted-foreground">Our people</p>
+          <h2 className="mt-4 font-display text-[clamp(4.5rem,10vw,9rem)] font-light leading-none tracking-[-.07em]">Our Team</h2>
+        </div>
+        <p className="max-w-lg text-sm leading-7 text-muted-foreground lg:justify-self-end">Experienced professionals combining engineering leadership, disciplined operations and on-site expertise.</p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 max-w-7xl mx-auto">
-        {team.map(t => (
-          <div key={t.name} className="group bg-card rounded-2xl overflow-hidden shadow-card border border-border hover:shadow-elevated transition-all duration-300 hover:-translate-y-1">
-            <div className="aspect-square overflow-hidden bg-muted">
-              <img
-                src={t.img}
-                alt={t.name}
-                loading="lazy"
-                style={{ objectPosition: t.objectPosition, objectFit: (t as any).objectFit ?? "cover" }}
-                className="w-full h-full group-hover:scale-105 transition-transform duration-500"
-              />
+
+      <div className="grid gap-x-6 gap-y-14 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-5 xl:gap-x-5">
+        {team.map((member, index) => (
+          <article key={member.name} className={`group sm:col-span-2 xl:col-span-1 xl:col-start-auto ${index === 3 ? "md:col-start-2" : ""} ${index === 4 ? "sm:col-start-2 md:col-start-auto" : ""}`}>
+            <div className="relative aspect-[5/6] overflow-hidden rounded-xl border border-border bg-gradient-to-b from-muted/40 to-muted">
+              <img src={member.image} alt={member.name} loading="lazy" style={member.frame} className="absolute h-auto max-w-none origin-bottom transition-transform duration-700 group-hover:scale-[1.025]" />
             </div>
-            <div className="p-5">
-              <h3 className="font-display font-bold text-lg leading-tight">{t.name}</h3>
-              <p className="text-primary text-sm font-semibold mt-1 mb-2">{t.role}</p>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4">{t.bio}</p>
-              <div className="space-y-2 pt-3 border-t border-border">
-                <a href={`mailto:${t.email}`} className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors break-all">
-                  <Mail className="h-3.5 w-3.5 flex-shrink-0" />
-                  <span>{t.email}</span>
-                </a>
-                <a href={`tel:${t.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors">
-                  <Phone className="h-3.5 w-3.5 flex-shrink-0" />
-                  <span>{t.phone}</span>
-                </a>
+            <div className="mt-5">
+              <p className="text-sm tracking-[.12em] text-muted-foreground">0{index + 1}</p>
+              <h3 className="mt-2 font-display text-xl font-light leading-tight text-foreground xl:min-h-[2.5em]">{member.name}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{member.role}</p>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">{member.bio}</p>
+              <div className="mt-5 space-y-2 border-t border-border pt-4 text-xs">
+                <a href={`mailto:${member.email}`} className="flex items-center gap-2 break-all text-muted-foreground transition-colors hover:text-foreground"><Mail className="h-3.5 w-3.5 shrink-0" />{member.email}</a>
+                <a href={`tel:${member.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><Phone className="h-3.5 w-3.5 shrink-0" />{member.phone}</a>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

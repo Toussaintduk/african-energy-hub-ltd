@@ -1,27 +1,24 @@
-import { Award, Lightbulb, ShieldCheck, Heart, Users } from "lucide-react";
-
 const values = [
-  { icon: Award, label: "Professionalism" },
-  { icon: Lightbulb, label: "Innovation & Sustainability" },
-  { icon: ShieldCheck, label: "Quality Assurance" },
-  { icon: Heart, label: "Integrity & Transparency" },
-  { icon: Users, label: "Customer-Centric Approach" },
+  ["01", "Professionalism", "Disciplined project delivery and accountable service."],
+  ["02", "Innovation & sustainability", "Future-ready infrastructure with responsible choices."],
+  ["03", "Quality assurance", "Safe, compliant work at every project stage."],
+  ["04", "Integrity & transparency", "Clear communication and honest partnerships."],
+  ["05", "Customer focus", "Solutions shaped around real operational needs."],
 ];
 
 const ValuesSection = () => (
-  <section className="py-24 bg-background">
+  <section className="border-b border-border py-24 md:py-32">
     <div className="container">
-      <div className="text-center mb-16">
-        <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Values</span>
-        <h2 className="text-3xl md:text-4xl font-display font-bold mt-3">What Drives Us</h2>
-      </div>
-      <div className="flex flex-wrap justify-center gap-6">
-        {values.map(v => (
-          <div key={v.label} className="flex items-center gap-3 bg-card border border-border rounded-full px-6 py-3 shadow-card hover:shadow-elevated transition-shadow">
-            <v.icon className="h-5 w-5 text-primary" />
-            <span className="font-medium text-sm">{v.label}</span>
-          </div>
-        ))}
+      <div className="grid gap-16 lg:grid-cols-[1fr_1.15fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start"><p className="text-xs uppercase tracking-[.25em] text-muted-foreground">Guiding principles</p><h2 className="mt-5 font-display text-[clamp(5rem,12vw,11rem)] font-light leading-[.82] tracking-[-.08em]">Values</h2></div>
+        <div className="divide-y divide-border border-y border-border">
+          {values.map(([num, title, desc]) => (
+            <article key={num} className="grid gap-4 py-8 sm:grid-cols-[50px_1fr]">
+              <span className="text-xs text-muted-foreground">{num}</span>
+              <div><h3 className="font-display text-2xl font-light text-muted-foreground md:text-4xl">{title}</h3><p className="mt-3 max-w-md text-sm leading-6 text-foreground/80">{desc}</p></div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>

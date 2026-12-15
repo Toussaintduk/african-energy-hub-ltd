@@ -12,14 +12,18 @@ import SiteOperationsSection from "@/components/SiteOperationsSection";
 import ContactSection from "@/components/ContactSection";
 
 import Footer from "@/components/Footer";
+import LiveBackground from "@/components/LiveBackground";
 import Reveal from "@/components/Reveal";
 import ContactHelpDesk from "@/components/ContactHelpDesk";
+import MilestonesSection from "@/components/MilestonesSection";
 
 const Index = () => (
-  <div className="min-h-screen">
+  <div className="relative isolate min-h-screen">
+    <LiveBackground />
     <Navbar />
     <HeroSection />
     <Reveal><AboutSection /></Reveal>
+    <MilestonesSection />
     <Reveal direction="fade"><PartnersSection /></Reveal>
     <Reveal><ServicesSection /></Reveal>
     <Reveal direction="left"><ValuesSection /></Reveal>

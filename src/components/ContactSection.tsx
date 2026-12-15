@@ -1,35 +1,22 @@
-import { Phone, Mail, MapPin, Linkedin } from "lucide-react";
+import { ArrowUpRight, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import contactImage from "@/assets/site-kabisa-team.jpg";
 
 const ContactSection = () => (
-  <section id="contact" className="py-14 md:py-16 bg-muted/50">
+  <section id="contact" className="py-24 md:py-32">
     <div className="container">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-8">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
-          <h2 className="text-2xl md:text-3xl font-display font-bold mt-2">Contact Us</h2>
+      <h2 className="font-display text-[clamp(4.5rem,12vw,11rem)] font-light leading-none tracking-[-.075em]">Get in Touch</h2>
+      <div className="mt-14 grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+        <div className="space-y-8">
+          <p className="max-w-sm text-2xl font-light uppercase leading-tight text-muted-foreground">Let's connect and discuss your next energy project.</p>
+          <div className="space-y-5 border-t border-border pt-7 text-sm">
+            <a href="tel:+250788608320" className="flex items-center gap-4 hover:text-muted-foreground"><Phone className="h-4 w-4" />+250 788 608 320</a>
+            <a href="mailto:africanenergyhub@gmail.com" className="flex items-center gap-4 break-all hover:text-muted-foreground"><Mail className="h-4 w-4" />africanenergyhub@gmail.com</a>
+            <a href="https://www.linkedin.com/in/african-energy-hub-ltd-5a3a48404" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 hover:text-muted-foreground"><Linkedin className="h-4 w-4" />African Energy Hub Ltd on LinkedIn</a>
+            <p className="flex items-start gap-4"><MapPin className="mt-1 h-4 w-4 shrink-0" />Muhima Sector, Nyarugenge District, Kigali, Rwanda</p>
+          </div>
+          <a href="mailto:africanenergyhub@gmail.com" className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-sm text-background">Start a conversation <ArrowUpRight className="h-4 w-4" /></a>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { icon: Phone, label: "Phone", value: "+250 788 608 320", href: "tel:+250788608320" },
-            { icon: Mail, label: "Email", value: "africanenergyhub@gmail.com", href: "mailto:africanenergyhub@gmail.com" },
-            { icon: MapPin, label: "Address", value: "Muhima Sector, Nyarugenge District, Kigali, Rwanda", href: "#" },
-            { icon: Linkedin, label: "LinkedIn", value: "African Energy Hub Ltd", href: "https://www.linkedin.com/in/african-energy-hub-ltd-5a3a48404" },
-          ].map(c => (
-            <a
-              key={c.label}
-              href={c.href}
-              target={c.href.startsWith("http") ? "_blank" : undefined}
-              rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="bg-card rounded-lg p-4 shadow-card border border-border text-center hover:shadow-elevated transition-shadow block"
-            >
-              <div className="w-10 h-10 mx-auto bg-gradient-primary rounded-lg flex items-center justify-center mb-3">
-                <c.icon className="h-4 w-4 text-primary-foreground" />
-              </div>
-              <h3 className="font-display font-semibold text-sm mb-1">{c.label}</h3>
-              <p className="text-muted-foreground text-sm break-words">{c.value}</p>
-            </a>
-          ))}
-        </div>
+        <img src={contactImage} alt="African Energy Hub field team" loading="lazy" className="aspect-[16/9] w-full bg-muted object-cover" />
       </div>
     </div>
   </section>

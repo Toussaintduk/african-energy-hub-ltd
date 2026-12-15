@@ -683,29 +683,29 @@ export const translations: Record<string, { rw: string; fr: string }> = {
     "rw": "Amatsinda ya African Energy Hub Ltd na Alpha TNT mu ruzinduko rwo gusura ivugururwa ry’umurongo wa MV Le Printemps–Zindiro muri Gasabo",
     "fr": "Équipes d’African Energy Hub Ltd et d’Alpha TNT visitant la réhabilitation de la ligne aérienne MT Le Printemps–Zindiro à Gasabo"
   },
-  "EV Charging Infrastructure – Inkundamahoro Site": {
-    "rw": "Ibikorwaremezo byo kuzuza imodoka z’amashanyarazi — Inkundamahoro",
-    "fr": "Infrastructure de recharge électrique — Site d’Inkundamahoro"
+  "EV Charging Infrastructure – Kunkundamahoro Site": {
+    "rw": "Ibikorwaremezo byo kuzuza imodoka z’amashanyarazi — Kunkundamahoro",
+    "fr": "Infrastructure de recharge électrique — Site de Kunkundamahoro"
   },
   "Supply and Installation of EV Charging Infrastructure": {
     "rw": "Gutanga no gushyiraho ibikorwaremezo byo kuzuza imodoka z’amashanyarazi",
     "fr": "Fourniture et installation d’infrastructures de recharge électrique"
   },
-  "In collaboration with Eco-Chargelink Ltd, African Energy Hub Ltd completed the installation of electric vehicle (EV) charging infrastructure at the Inkundamahoro site. The project involved the supply and installation of a 400 kVA transformer and two 120 kW EV charging stations. This initiative supports the expansion of Rwanda's EV charging network and reinforces our commitment to accelerating sustainable electric mobility across the country.": {
-    "rw": "Ku bufatanye na Eco-Chargelink Ltd, African Energy Hub Ltd yarangije gushyiraho ibikorwaremezo byo kuzuza imodoka z’amashanyarazi i Inkundamahoro. Umushinga warimo gutanga no gushyiraho transiforomateri ya 400 kVA n’ibyuma bibiri byuzuza imodoka bya 120 kW. Ibi bifasha kwagura umuyoboro wo kuzuza imodoka z’amashanyarazi mu Rwanda kandi bishimangira ubushake bwacu bwo kwihutisha ubwikorezi burambye bukoresha amashanyarazi mu gihugu.",
-    "fr": "En collaboration avec Eco-Chargelink Ltd, African Energy Hub Ltd a achevé l’installation d’infrastructures de recharge de véhicules électriques sur le site d’Inkundamahoro. Le projet comprenait la fourniture et l’installation d’un transformateur de 400 kVA et de deux bornes de recharge de 120 kW. Cette initiative soutient l’expansion du réseau de recharge du Rwanda et renforce notre engagement en faveur d’une mobilité électrique durable dans tout le pays."
+  "In collaboration with Eco-Chargelink Ltd, African Energy Hub Ltd completed the installation of electric vehicle (EV) charging infrastructure at the Kunkundamahoro site. The project involved the supply and installation of a 400 kVA transformer and two 120 kW EV charging stations. This initiative supports the expansion of Rwanda's EV charging network and reinforces our commitment to accelerating sustainable electric mobility across the country.": {
+    "rw": "Ku bufatanye na Eco-Chargelink Ltd, African Energy Hub Ltd yarangije gushyiraho ibikorwaremezo byo kuzuza imodoka z’amashanyarazi i Kunkundamahoro. Umushinga warimo gutanga no gushyiraho transiforomateri ya 400 kVA n’ibyuma bibiri byuzuza imodoka bya 120 kW. Ibi bifasha kwagura umuyoboro wo kuzuza imodoka z’amashanyarazi mu Rwanda kandi bishimangira ubushake bwacu bwo kwihutisha ubwikorezi burambye bukoresha amashanyarazi mu gihugu.",
+    "fr": "En collaboration avec Eco-Chargelink Ltd, African Energy Hub Ltd a achevé l’installation d’infrastructures de recharge de véhicules électriques sur le site de Kunkundamahoro. Le projet comprenait la fourniture et l’installation d’un transformateur de 400 kVA et de deux bornes de recharge de 120 kW. Cette initiative soutient l’expansion du réseau de recharge du Rwanda et renforce notre engagement en faveur d’une mobilité électrique durable dans tout le pays."
   },
-  "African Energy Hub Ltd technician in a high-visibility vest terminating the DC charger controller and protection devices inside an open EV charger cabinet at the Inkundamahoro site": {
-    "rw": "Umutekinisiye wa African Energy Hub Ltd wambaye ikoti rigaragara ahuza ibikoresho byo kugenzura no kurinda icyuma cya DC mu kabati gafunguye i Inkundamahoro",
-    "fr": "Technicien d’African Energy Hub Ltd en gilet haute visibilité raccordant le contrôleur DC et les protections dans une armoire de recharge ouverte à Inkundamahoro"
+  "African Energy Hub Ltd technician in a high-visibility vest terminating the DC charger controller and protection devices inside an open EV charger cabinet at the Kunkundamahoro site": {
+    "rw": "Umutekinisiye wa African Energy Hub Ltd wambaye ikoti rigaragara ahuza ibikoresho byo kugenzura no kurinda icyuma cya DC mu kabati gafunguye i Kunkundamahoro",
+    "fr": "Technicien d’African Energy Hub Ltd en gilet haute visibilité raccordant le contrôleur DC et les protections dans une armoire de recharge ouverte à Kunkundamahoro"
   },
-  "Two African Energy Hub Ltd technicians wiring open EV charging cabinets and grounding cables at the Inkundamahoro site": {
-    "rw": "Abatekinisiye babiri ba African Energy Hub Ltd bahuza insinga n’izihuzwa n’ubutaka mu byuma byuzuza imodoka i Inkundamahoro",
-    "fr": "Deux techniciens d’African Energy Hub Ltd câblant les armoires de recharge et les liaisons à la terre à Inkundamahoro"
+  "Two African Energy Hub Ltd technicians wiring open EV charging cabinets and grounding cables at the Kunkundamahoro site": {
+    "rw": "Abatekinisiye babiri ba African Energy Hub Ltd bahuza insinga n’izihuzwa n’ubutaka mu byuma byuzuza imodoka i Kunkundamahoro",
+    "fr": "Deux techniciens d’African Energy Hub Ltd câblant les armoires de recharge et les liaisons à la terre à Kunkundamahoro"
   },
-  "Completed EV charging station at the Inkundamahoro site with DC fast chargers under a canopy and electric vehicles charging": {
-    "rw": "Sitasiyo yuzuye yo kuzuza imodoka i Inkundamahoro, ifite ibyuma bya DC byuzuza vuba munsi y’igisenge n’imodoka zirimo kuzuzwa",
-    "fr": "Station de recharge achevée à Inkundamahoro, avec bornes rapides DC sous auvent et véhicules en charge"
+  "Completed EV charging station at the Kunkundamahoro site with DC fast chargers under a canopy and electric vehicles charging": {
+    "rw": "Sitasiyo yuzuye yo kuzuza imodoka i Kunkundamahoro, ifite ibyuma bya DC byuzuza vuba munsi y’igisenge n’imodoka zirimo kuzuzwa",
+    "fr": "Station de recharge achevée à Kunkundamahoro, avec bornes rapides DC sous auvent et véhicules en charge"
   },
   "Bugesera CRBC Quarry Project": {
     "rw": "Umushinga w’ikirombe cya CRBC i Bugesera",
