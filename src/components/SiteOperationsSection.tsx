@@ -30,6 +30,8 @@ import ecoBefore from "@/assets/ecoride-nyarutarama_before_setting_ev_charger.jp
 import ecoNyaru1 from "@/assets/ecoride-nyarutarama1.jpeg.asset.json";
 import ecoNyaru from "@/assets/ecoride-nyarutarama.jpeg.asset.json";
 import ecoRemera from "@/assets/ecoride-remera.jpeg.asset.json";
+import ecoFleetStation from "@/assets/ecofleet-gahanga-station.jpeg.asset.json";
+import ecoFleetInstallation from "@/assets/ecofleet-gahanga-installation.jpeg.asset.json";
 
 type SiteOperation = {
   client: string;
@@ -190,6 +192,16 @@ const operations: SiteOperation[] = [
         src: rentcoTeam.url,
         alt: "African Energy Hub team progressing electrical infrastructure works at the RENTCO AFRICA project in Gahanga",
       },
+    ],
+  },
+  {
+    client: "EcoFleet EV Charging Station – Gahanga",
+    caption: "",
+    desc: "African Energy Hub is undertaking the installation of a 120 kW DC EV charging station for EcoFleet at Gahanga Station. The project also includes the supply of 630 kVA and 400 kVA transformers to support the charging station and future capacity expansion.",
+    period: "November 2026",
+    photos: [
+      { src: ecoFleetStation.url, alt: "EcoFleet EV charging station and transformer infrastructure at Gahanga Station" },
+      { src: ecoFleetInstallation.url, alt: "African Energy Hub team working on EV charging infrastructure at the EcoFleet Gahanga Station" },
     ],
   },
   {
