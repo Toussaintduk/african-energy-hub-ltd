@@ -10,10 +10,14 @@ import vplus from "@/assets/partner-vplus.png";
 import avocadoOil from "@/assets/partner-avocado-oil.png";
 import spiro from "@/assets/partner-spiro.png";
 import sinohydro from "@/assets/partner-sinohydro.png";
+import rdb from "@/assets/credential-rdb.png.asset.json";
+import ecofleet from "@/assets/partner-ecofleet.png.asset.json";
+import ecorides from "@/assets/partner-ecorides-kigali.png.asset.json";
 
 const certifications = [
   { src: rura, alt: "Rwanda Utilities Regulatory Authority (RURA)" },
   { src: ier, alt: "Institute of Engineering Rwanda (IER)" },
+  { src: rdb.url, alt: "Rwanda Development Board (RDB)" },
 ];
 
 const clients = [
@@ -27,11 +31,13 @@ const clients = [
   { src: avocadoOil, alt: "Avocado Oil Industries" },
   { src: spiro, alt: "SpirO" },
   { src: sinohydro, alt: "Sinohydro" },
+  { src: ecofleet.url, alt: "EcoFleet Solutions" },
+  { src: ecorides.url, alt: "EcoRides Kigali" },
 ];
 
 const ClientLogo = ({ src, alt }: { src: string; alt: string }) => (
   <div className="flex h-24 w-48 shrink-0 items-center justify-center rounded-lg border border-border bg-brand-surface p-4 shadow-card transition-shadow hover:shadow-elevated">
-    <img src={src} alt={alt} loading="eager" decoding="async" className="max-h-14 w-auto object-contain" />
+    <img src={src} alt={alt} loading="eager" decoding="async" className="max-h-14 max-w-full w-auto object-contain" />
   </div>
 );
 
