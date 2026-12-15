@@ -32,6 +32,9 @@ import ecoNyaru from "@/assets/ecoride-nyarutarama.jpeg.asset.json";
 import ecoRemera from "@/assets/ecoride-remera.jpeg.asset.json";
 import ecoFleetStation from "@/assets/ecofleet-gahanga-station.jpeg.asset.json";
 import ecoFleetInstallation from "@/assets/ecofleet-gahanga-installation.jpeg.asset.json";
+import abundioWorks from "@/assets/abundio-charging-hub-works.jpeg.asset.json";
+import abundioMvLine from "@/assets/abundio-medium-voltage-line.jpeg.asset.json";
+import abundioCanopy from "@/assets/abundio-solar-canopy.jpeg.asset.json";
 
 type SiteOperation = {
   client: string;
@@ -217,6 +220,17 @@ const operations: SiteOperation[] = [
       { src: ecoRemera.url, alt: "EV charger installation at MTN Remera for ECORIDE RWANDA" },
     ],
   },
+  {
+    client: "Abundio Energy Africa EV Charging Hub Project",
+    caption: "Rugando, Kicukiro – Kigali",
+    desc: "We are currently developing the electrical infrastructure for the Abundio Energy Africa EV Charging Hub in Rugando. The ongoing works include the installation of 15 kV compact substations, approximately 120 metres of medium-voltage line, transformers and associated distribution equipment. The project also incorporates solar energy to support the charging facility.\n\nThe hub is expected to feature 10 EV charging units, including high-capacity DC fast chargers of up to 480 kW. Our team is currently on site carrying out the electrical connections for the EV charging equipment as work on the project continues.",
+    period: "December 2026",
+    photos: [
+      { src: abundioWorks.url, alt: "Team carrying out electrical infrastructure works beneath the solar canopy at the Abundio Energy Africa EV Charging Hub in Rugando" },
+      { src: abundioMvLine.url, alt: "Medium-voltage line and electrical infrastructure under construction at the Abundio Energy Africa project in Rugando" },
+      { src: abundioCanopy.url, alt: "Solar canopy and charging hub construction at the Abundio Energy Africa site in Rugando, Kicukiro" },
+    ],
+  },
 ];
 
 const Details = ({ op }: { op: SiteOperation }) => (
@@ -235,7 +249,7 @@ const Details = ({ op }: { op: SiteOperation }) => (
     <p className="text-gradient-primary font-display font-semibold mt-1 md:text-lg">
       {op.caption}
     </p>
-    <p className="text-muted-foreground leading-relaxed mt-4 text-sm md:text-base max-w-3xl">
+    <p className="text-muted-foreground leading-relaxed mt-4 text-sm md:text-base max-w-3xl whitespace-pre-line">
       {op.desc}
     </p>
   </div>
