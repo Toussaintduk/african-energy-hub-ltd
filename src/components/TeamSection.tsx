@@ -3,7 +3,7 @@ import teamManzi from "@/assets/team-manzi-cutout.webp";
 import teamMizero from "@/assets/team-mizero-cutout.webp";
 import teamDamour from "@/assets/team-damour-cutout.webp";
 import teamBimenyimana from "@/assets/team-bimenyimana-cutout.webp";
-import teamDukundimana from "@/assets/team-dukundimana-cutout.webp";
+import teamDukundimana from "@/assets/team-dukundimana-profile.png";
 
 // `frame` places each photo in its 5:6 card so that head size and eye line match across the team.
 // The source photos are cropped differently: re-tune these values when replacing a photo.
