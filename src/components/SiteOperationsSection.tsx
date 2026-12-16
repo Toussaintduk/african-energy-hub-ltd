@@ -24,8 +24,11 @@ import crbcLineStringing from "@/assets/site-crbc-line-stringing.jpg";
 import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
 import profileRentco from "@/assets/profile-rentco.jpg";
 import profileEcofleet from "@/assets/profile-ecofleet.jpg";
-import profileEcorideNyarutarama from "@/assets/profile-ecoride-nyarutarama.jpg";
-import profileEcorideRemera from "@/assets/profile-ecoride-remera.jpg";
+import ecorideNyarutaramaWorks from "@/assets/ecoride-nyarutarama-canopy-works.jpeg.asset.json";
+import ecorideNyarutaramaCompleted from "@/assets/ecoride-nyarutarama-completed-charger.jpeg.asset.json";
+import ecorideNyarutaramaVehicles from "@/assets/ecoride-nyarutarama-vehicles-charging.jpeg.asset.json";
+import ecorideRemeraSetup from "@/assets/ecoride-remera-charger-setup.jpeg.asset.json";
+import ecorideRemeraBay from "@/assets/ecoride-remera-charging-bay.jpeg.asset.json";
 import profileAbundioHub from "@/assets/profile-abundio-hub.jpg";
 import profileAbundioGrid from "@/assets/profile-abundio-grid.jpg";
 import profileAbundioCanopy from "@/assets/profile-abundio-canopy.jpg";
@@ -35,7 +38,7 @@ type SiteOperation = {
   caption: string;
   desc: string;
   period?: string;
-  photos: { src: string; alt: string }[];
+  photos: { src: string; alt: string; site?: string }[];
 };
 
 const operations: SiteOperation[] = [
@@ -188,11 +191,14 @@ const operations: SiteOperation[] = [
   {
     client: "EcoRides Kigali Ltd EV Charging Projects",
     caption: "Expanding EV Charging Across Kigali",
-    desc: "AEH is undertaking the installation and connection of EV charging infrastructure for ECORIDE RWANDA at two locations in Kigali: MTN Headquarters, Nyarutarama, and MTN Remera. The project involves installing and connecting two 120 kW DC EV chargers, with one charger at each location.",
+    desc: "AEH is undertaking the installation and connection of EV charging infrastructure for ECORIDE RWANDA at two locations in Kigali: MTN Headquarters (Nyarutarama), and MTN Remera. The project involves installing and connecting two 120 kW DC EV chargers, with one charger at each location.",
     period: "December 2026",
     photos: [
-      { src: profileEcorideNyarutarama, alt: "EV charging station installed for EcoRides at MTN Headquarters, Nyarutarama" },
-      { src: profileEcorideRemera, alt: "EcoRides EV charging site prepared at MTN Remera" },
+      { src: ecorideNyarutaramaWorks.url, site: "MTN Nyarutarama", alt: "MTN charging station canopy and covered EV charger during installation at MTN Headquarters, Nyarutarama" },
+      { src: ecorideNyarutaramaCompleted.url, site: "MTN Nyarutarama", alt: "Completed 120 kW DC EV charger under the MTN charging station canopy at MTN Headquarters, Nyarutarama" },
+      { src: ecorideNyarutaramaVehicles.url, site: "MTN Nyarutarama", alt: "Two yellow MTN electric vehicles parked at the finished EcoRides charging station in Nyarutarama" },
+      { src: ecorideRemeraSetup.url, site: "MTN Remera", alt: "120 kW DC EV charger being positioned on its plinth at MTN Remera" },
+      { src: ecorideRemeraBay.url, site: "MTN Remera", alt: "EV charger and newly marked charging bay with an electric pickup charging at MTN Remera" },
     ],
   },
   {
@@ -235,6 +241,10 @@ const PhotoShow = ({ op }: { op: SiteOperation }) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const go = (dir: number) => setIndex((p) => (p + dir + total) % total);
+  const sites = Array.from(
+    new Set(op.photos.map((p) => p.site).filter((s): s is string => Boolean(s))),
+  );
+  const currentSite = op.photos[index]?.site;
 
   useEffect(() => {
     if (total < 2 || paused) return;
@@ -273,6 +283,29 @@ const PhotoShow = ({ op }: { op: SiteOperation }) => {
 
       {total > 1 && (
         <>
+          {sites.length > 1 && (
+            <div
+              role="group"
+              aria-label="Jump to site photos"
+              className="absolute left-3 top-3 flex flex-wrap gap-1.5 pr-16"
+            >
+              {sites.map((site) => (
+                <button
+                  key={site}
+                  type="button"
+                  aria-pressed={currentSite === site}
+                  onClick={() => setIndex(op.photos.findIndex((p) => p.site === site))}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm transition-colors ${
+                    currentSite === site
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-energy-dark/60 text-primary-foreground hover:bg-energy-dark/85"
+                  }`}
+                >
+                  {site}
+                </button>
+              ))}
+            </div>
+          )}
           <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-energy-dark/60 px-2 py-0.5 text-[11px] font-semibold text-primary-foreground backdrop-blur-sm">
             {index + 1} / {total}
           </span>
