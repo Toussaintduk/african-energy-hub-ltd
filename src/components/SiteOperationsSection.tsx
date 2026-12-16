@@ -22,7 +22,8 @@ import crbcQuarryVisit from "@/assets/site-crbc-quarry-visit.jpg";
 import crbcMvPole from "@/assets/site-crbc-mv-pole.jpg";
 import crbcLineStringing from "@/assets/site-crbc-line-stringing.jpg";
 import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
-import profileRentco from "@/assets/profile-rentco.jpg";
+import rentcoConnection from "@/assets/rentco-transformer-connection.jpeg.asset.json";
+import rentcoCabling from "@/assets/rentco-transformer-cabling.jpeg.asset.json";
 import profileEcofleet from "@/assets/profile-ecofleet.jpg";
 import ecorideNyarutaramaWorks from "@/assets/ecoride-nyarutarama-canopy-works.jpeg.asset.json";
 import ecorideNyarutaramaCompleted from "@/assets/ecoride-nyarutarama-completed-charger.jpeg.asset.json";
@@ -179,7 +180,10 @@ const operations: SiteOperation[] = [
     caption: "Powering Electric Mobility in Gahanga, Kigali",
     desc: "Currently ongoing, the project involves the supply, delivery, installation, and connection of two 120 kW DC EV chargers for RENTCO AFRICA (RWANDA) LIMITED in Gahanga, Kicukiro District, Kigali. African Energy Hub is also supplying a 630 kVA transformer to support the charging infrastructure. The team is progressing with the electrical connection of the EV chargers, alongside the associated power infrastructure works.",
     period: "November 2026",
-    photos: [{ src: profileRentco, alt: "African Energy Hub technicians connecting the transformer at the RENTCO AFRICA EV charging project in Gahanga" }],
+    photos: [
+      { src: rentcoConnection.url, alt: "African Energy Hub technicians connecting the 630 kVA transformer at the RENTCO AFRICA EV charging project in Gahanga" },
+      { src: rentcoCabling.url, alt: "Transformer, cabling and control panel installed for the RENTCO AFRICA EV chargers in Gahanga" },
+    ],
   },
   {
     client: "EcoFleet EV Charging Station – Gahanga",
@@ -271,13 +275,23 @@ const PhotoShow = ({ op }: { op: SiteOperation }) => {
         }}
       >
         {op.photos.map((p) => (
-          <img
-            key={p.src}
-            src={p.src}
-            alt={p.alt}
-            loading="lazy"
-            className="h-full w-full shrink-0 object-cover object-center"
-          />
+          <div key={p.src} className="relative h-full w-full shrink-0 overflow-hidden">
+            <img
+              src={p.src}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              draggable={false}
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl"
+            />
+            <img
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              draggable={false}
+              className="relative h-full w-full object-contain object-center"
+            />
+          </div>
         ))}
       </motion.div>
 
