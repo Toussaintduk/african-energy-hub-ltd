@@ -25,6 +25,8 @@ import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
 import rentcoConnection from "@/assets/rentco-transformer-connection.jpeg.asset.json";
 import rentcoCabling from "@/assets/rentco-transformer-cabling.jpeg.asset.json";
 import profileEcofleet from "@/assets/profile-ecofleet.jpg";
+import ecofleetChargingDepot from "@/assets/ecofleet-gahanga-charging-depot.jpeg.asset.json";
+import ecofleetChargingBays from "@/assets/ecofleet-gahanga-charging-bays.jpeg.asset.json";
 import ecorideNyarutaramaWorks from "@/assets/ecoride-nyarutarama-canopy-works.jpeg.asset.json";
 import ecorideNyarutaramaCompleted from "@/assets/ecoride-nyarutarama-completed-charger.jpeg.asset.json";
 import ecorideNyarutaramaVehicles from "@/assets/ecoride-nyarutarama-vehicles-charging.jpeg.asset.json";
@@ -190,7 +192,11 @@ const operations: SiteOperation[] = [
     caption: "",
     desc: "African Energy Hub is undertaking the installation of a 120 kW DC EV charging station for EcoFleet at Gahanga Station. The project also includes the supply of 630 kVA and 400 kVA transformers to support the charging station and future capacity expansion.",
     period: "November 2026",
-    photos: [{ src: profileEcofleet, alt: "African Energy Hub team installing EV charging infrastructure at the EcoFleet Gahanga Station" }],
+    photos: [
+      { src: profileEcofleet, alt: "African Energy Hub team installing EV charging infrastructure at the EcoFleet Gahanga Station" },
+      { src: ecofleetChargingDepot.url, alt: "EV chargers beneath the electrical bus charging depot canopy at EcoFleet Gahanga Station" },
+      { src: ecofleetChargingBays.url, alt: "EcoFleet Gahanga charging bays with EV chargers and electric buses at the depot" },
+    ],
   },
   {
     client: "EcoRides Kigali Ltd EV Charging Projects",
