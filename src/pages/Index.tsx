@@ -16,11 +16,15 @@ import LiveBackground from "@/components/LiveBackground";
 import Reveal from "@/components/Reveal";
 import ContactHelpDesk from "@/components/ContactHelpDesk";
 import MilestonesSection from "@/components/MilestonesSection";
+import AnniversaryPopup from "@/components/AnniversaryPopup";
+import NewYearGreeting from "@/components/NewYearGreeting";
+import ProjectMapSection from "@/components/ProjectMapSection";
 
 const Index = () => (
   <div className="relative isolate min-h-screen">
     <LiveBackground />
     <Navbar />
+    <AnniversaryPopup />
     <HeroSection />
     <Reveal><AboutSection /></Reveal>
     <MilestonesSection />
@@ -32,10 +36,12 @@ const Index = () => (
     <Reveal><ImpactSection /></Reveal>
     <Reveal><SiteActivitiesSection /></Reveal>
     <Reveal><SiteOperationsSection /></Reveal>
+    <Reveal><ProjectMapSection /></Reveal>
     <Reveal direction="fade"><ContactSection /></Reveal>
 
     <Footer />
     <ContactHelpDesk />
+    <NewYearGreeting />
   </div>
 );
 

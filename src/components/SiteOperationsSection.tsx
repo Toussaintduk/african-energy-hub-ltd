@@ -22,27 +22,30 @@ import crbcQuarryVisit from "@/assets/site-crbc-quarry-visit.jpg";
 import crbcMvPole from "@/assets/site-crbc-mv-pole.jpg";
 import crbcLineStringing from "@/assets/site-crbc-line-stringing.jpg";
 import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
-import rentcoConnection from "@/assets/rentco-transformer-connection.jpeg.asset.json";
-import rentcoCabling from "@/assets/rentco-transformer-cabling.jpeg.asset.json";
-import ecofleetDepotOverview from "@/assets/ecofleet-gahanga-depot-overview.jpeg.asset.json";
-import ecofleetElectricBus from "@/assets/ecofleet-gahanga-electric-bus.jpeg.asset.json";
-import ecofleetTransformerWorks from "@/assets/ecofleet-gahanga-transformer-works.jpeg.asset.json";
-import ecofleetChargingCanopies from "@/assets/ecofleet-gahanga-charging-canopies.jpeg.asset.json";
-import ecofleetPowerConnection from "@/assets/ecofleet-gahanga-power-connection.jpeg.asset.json";
-import ecorideNyarutaramaWorks from "@/assets/ecoride-nyarutarama-canopy-works.jpeg.asset.json";
-import ecorideNyarutaramaCompleted from "@/assets/ecoride-nyarutarama-completed-charger.jpeg.asset.json";
-import ecorideNyarutaramaVehicles from "@/assets/ecoride-nyarutarama-vehicles-charging.jpeg.asset.json";
-import ecorideRemeraSetup from "@/assets/ecoride-remera-charger-setup.jpeg.asset.json";
-import ecorideRemeraBay from "@/assets/ecoride-remera-charging-bay.jpeg.asset.json";
+import rentcoConnection from "@/assets/project-rentco-transformer-connection.webp";
+import rentcoCabling from "@/assets/project-rentco-transformer-cabling.webp";
+import ecofleetDepotOverview from "@/assets/project-ecofleet-gahanga-depot-overview.webp";
+import ecofleetElectricBus from "@/assets/project-ecofleet-gahanga-electric-bus.webp";
+import ecofleetTransformerWorks from "@/assets/project-ecofleet-gahanga-transformer-works.webp";
+import ecofleetChargingCanopies from "@/assets/project-ecofleet-gahanga-charging-canopies.webp";
+import ecofleetPowerConnection from "@/assets/project-ecofleet-gahanga-power-connection.webp";
+import ecorideNyarutaramaWorks from "@/assets/project-ecoride-nyarutarama-canopy-works.webp";
+import ecorideNyarutaramaCompleted from "@/assets/project-ecoride-nyarutarama-completed-charger.webp";
+import ecorideNyarutaramaVehicles from "@/assets/project-ecoride-nyarutarama-vehicles-charging.webp";
+import ecorideRemeraSetup from "@/assets/project-ecoride-remera-charger-setup.webp";
+import ecorideRemeraBay from "@/assets/project-ecoride-remera-charging-bay.webp";
 import profileAbundioHub from "@/assets/profile-abundio-hub.jpg";
 import profileAbundioGrid from "@/assets/profile-abundio-grid.jpg";
 import profileAbundioCanopy from "@/assets/profile-abundio-canopy.jpg";
-import abundioChargerWiring from "@/assets/abundio-ev-charger-wiring.jpeg.asset.json";
-import abundioSiteOverview from "@/assets/abundio-rugando-site-overview.jpeg.asset.json";
-import abundioCanopyInstallation from "@/assets/abundio-solar-canopy-installation.jpeg.asset.json";
-import abundioChargerInstallation from "@/assets/abundio-ev-charger-installation.jpeg.asset.json";
+import abundioChargerWiring from "@/assets/project-abundio-ev-charger-wiring.webp";
+import abundioSiteOverview from "@/assets/project-abundio-rugando-site-overview.webp";
+import abundioCanopyInstallation from "@/assets/project-abundio-solar-canopy-installation.webp";
+import abundioChargerInstallation from "@/assets/project-abundio-ev-charger-installation.webp";
 
-type SiteOperation = {
+/** Page anchor for a project card, so other sections can link to it. */
+export const projectAnchor = (client: string) => `project-${client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+
+export type SiteOperation = {
   client: string;
   caption: string;
   desc: string;
@@ -50,7 +53,7 @@ type SiteOperation = {
   photos: { src: string; alt: string; site?: string }[];
 };
 
-const operations: SiteOperation[] = [
+export const operations: SiteOperation[] = [
   {
     client: "Spiro Mega Stations",
     caption: "Powering Rwanda's Electric Mobility Future",
@@ -189,8 +192,8 @@ const operations: SiteOperation[] = [
     desc: "Currently ongoing, the project involves the supply, delivery, installation, and connection of two 120 kW DC EV chargers for RENTCO AFRICA (RWANDA) LIMITED in Gahanga, Kicukiro District, Kigali. African Energy Hub is also supplying a 630 kVA transformer to support the charging infrastructure. The team is progressing with the electrical connection of the EV chargers, alongside the associated power infrastructure works.",
     period: "November 2026",
     photos: [
-      { src: rentcoConnection.url, alt: "African Energy Hub technicians connecting the 630 kVA transformer at the RENTCO AFRICA EV charging project in Gahanga" },
-      { src: rentcoCabling.url, alt: "Transformer, cabling and control panel installed for the RENTCO AFRICA EV chargers in Gahanga" },
+      { src: rentcoConnection, alt: "African Energy Hub technicians connecting the 630 kVA transformer at the RENTCO AFRICA EV charging project in Gahanga" },
+      { src: rentcoCabling, alt: "Transformer, cabling and control panel installed for the RENTCO AFRICA EV chargers in Gahanga" },
     ],
   },
   {
@@ -199,11 +202,11 @@ const operations: SiteOperation[] = [
     desc: "African Energy Hub is undertaking the installation of a 120 kW DC EV charging station for EcoFleet at Gahanga Station. The project also includes the supply of 630 kVA and 400 kVA transformers to support the charging station and future capacity expansion.",
     period: "November 2026",
     photos: [
-      { src: ecofleetPowerConnection.url, alt: "Medium-voltage poles, transformer and EV charger beside an EcoFleet electric van at Gahanga Station" },
-      { src: ecofleetDepotOverview.url, alt: "EcoFleet Gahanga electrical bus charging depot with EV chargers, transformers and marked parking bays" },
-      { src: ecofleetElectricBus.url, alt: "Blue EcoFleet electric bus beside the charging canopy and transformer equipment at Gahanga Station" },
-      { src: ecofleetTransformerWorks.url, alt: "African Energy Hub technician working beside transformers and electrical control cabinets at EcoFleet Gahanga Station" },
-      { src: ecofleetChargingCanopies.url, alt: "EcoFleet EV charging canopies, transformers and charging equipment at Gahanga Station" },
+      { src: ecofleetPowerConnection, alt: "Medium-voltage poles, transformer and EV charger beside an EcoFleet electric van at Gahanga Station" },
+      { src: ecofleetDepotOverview, alt: "EcoFleet Gahanga electrical bus charging depot with EV chargers, transformers and marked parking bays" },
+      { src: ecofleetElectricBus, alt: "Blue EcoFleet electric bus beside the charging canopy and transformer equipment at Gahanga Station" },
+      { src: ecofleetTransformerWorks, alt: "African Energy Hub technician working beside transformers and electrical control cabinets at EcoFleet Gahanga Station" },
+      { src: ecofleetChargingCanopies, alt: "EcoFleet EV charging canopies, transformers and charging equipment at Gahanga Station" },
     ],
   },
   {
@@ -212,11 +215,11 @@ const operations: SiteOperation[] = [
     desc: "AEH is undertaking the installation and connection of EV charging infrastructure for ECORIDE RWANDA at two locations in Kigali: MTN Headquarters (Nyarutarama), and MTN Remera. The project involves installing and connecting two 120 kW DC EV chargers, with one charger at each location.",
     period: "December 2026",
     photos: [
-      { src: ecorideNyarutaramaWorks.url, site: "MTN Nyarutarama", alt: "MTN charging station canopy and covered EV charger during installation at MTN Headquarters, Nyarutarama" },
-      { src: ecorideNyarutaramaCompleted.url, site: "MTN Nyarutarama", alt: "Completed 120 kW DC EV charger under the MTN charging station canopy at MTN Headquarters, Nyarutarama" },
-      { src: ecorideNyarutaramaVehicles.url, site: "MTN Nyarutarama", alt: "Two yellow MTN electric vehicles parked at the finished EcoRides charging station in Nyarutarama" },
-      { src: ecorideRemeraSetup.url, site: "MTN Remera", alt: "120 kW DC EV charger being positioned on its plinth at MTN Remera" },
-      { src: ecorideRemeraBay.url, site: "MTN Remera", alt: "EV charger and newly marked charging bay with an electric pickup charging at MTN Remera" },
+      { src: ecorideNyarutaramaWorks, site: "MTN Nyarutarama", alt: "MTN charging station canopy and covered EV charger during installation at MTN Headquarters, Nyarutarama" },
+      { src: ecorideNyarutaramaCompleted, site: "MTN Nyarutarama", alt: "Completed 120 kW DC EV charger under the MTN charging station canopy at MTN Headquarters, Nyarutarama" },
+      { src: ecorideNyarutaramaVehicles, site: "MTN Nyarutarama", alt: "Two yellow MTN electric vehicles parked at the finished EcoRides charging station in Nyarutarama" },
+      { src: ecorideRemeraSetup, site: "MTN Remera", alt: "120 kW DC EV charger being positioned on its plinth at MTN Remera" },
+      { src: ecorideRemeraBay, site: "MTN Remera", alt: "EV charger and newly marked charging bay with an electric pickup charging at MTN Remera" },
     ],
   },
   {
@@ -228,10 +231,10 @@ const operations: SiteOperation[] = [
       { src: profileAbundioHub, alt: "Electrical works beneath the solar canopy at the Abundio Energy Africa EV Charging Hub" },
       { src: profileAbundioGrid, alt: "Medium-voltage power infrastructure at the Abundio Energy Africa hub in Rugando" },
       { src: profileAbundioCanopy, alt: "Solar canopy construction at the Abundio Energy Africa EV Charging Hub" },
-      { src: abundioChargerWiring.url, alt: "African Energy Hub technicians connecting EV chargers beneath the solar canopy at the Abundio Energy Africa hub" },
-      { src: abundioSiteOverview.url, alt: "Wide view of the Abundio Energy Africa EV charging hub and solar canopies in Rugando" },
-      { src: abundioCanopyInstallation.url, alt: "EV chargers and electrical equipment being installed beneath the solar canopies at the Abundio hub" },
-      { src: abundioChargerInstallation.url, alt: "Solar canopies, EV chargers and installation materials at the Abundio Energy Africa charging hub" },
+      { src: abundioChargerWiring, alt: "African Energy Hub technicians connecting EV chargers beneath the solar canopy at the Abundio Energy Africa hub" },
+      { src: abundioSiteOverview, alt: "Wide view of the Abundio Energy Africa EV charging hub and solar canopies in Rugando" },
+      { src: abundioCanopyInstallation, alt: "EV chargers and electrical equipment being installed beneath the solar canopies at the Abundio hub" },
+      { src: abundioChargerInstallation, alt: "Solar canopies, EV chargers and installation materials at the Abundio Energy Africa charging hub" },
     ],
   },
 ];
@@ -394,11 +397,12 @@ const SiteOperationsSection = () => (
         {operations.map((op, idx) => (
           <motion.article
             key={op.client}
+            id={projectAnchor(op.client)}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15, margin: "0px 0px -8% 0px" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: idx * 0.08 }}
-            className="overflow-hidden rounded-2xl border border-border bg-card shadow-card hover:shadow-elevated transition-shadow duration-300 sm:grid sm:grid-cols-[minmax(0,360px)_1fr] sm:items-stretch"
+            className="scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-card shadow-card hover:shadow-elevated transition-shadow duration-300 sm:grid sm:grid-cols-[minmax(0,360px)_1fr] sm:items-stretch"
           >
             <PhotoShow op={op} />
             <Details op={op} />
