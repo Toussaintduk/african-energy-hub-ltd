@@ -195,11 +195,11 @@ const operations: SiteOperation[] = [
     desc: "African Energy Hub is undertaking the installation of a 120 kW DC EV charging station for EcoFleet at Gahanga Station. The project also includes the supply of 630 kVA and 400 kVA transformers to support the charging station and future capacity expansion.",
     period: "November 2026",
     photos: [
+      { src: ecofleetPowerConnection.url, alt: "Medium-voltage poles, transformer and EV charger beside an EcoFleet electric van at Gahanga Station" },
       { src: ecofleetDepotOverview.url, alt: "EcoFleet Gahanga electrical bus charging depot with EV chargers, transformers and marked parking bays" },
       { src: ecofleetElectricBus.url, alt: "Blue EcoFleet electric bus beside the charging canopy and transformer equipment at Gahanga Station" },
       { src: ecofleetTransformerWorks.url, alt: "African Energy Hub technician working beside transformers and electrical control cabinets at EcoFleet Gahanga Station" },
       { src: ecofleetChargingCanopies.url, alt: "EcoFleet EV charging canopies, transformers and charging equipment at Gahanga Station" },
-      { src: ecofleetPowerConnection.url, alt: "Medium-voltage poles, transformer and EV charger beside an EcoFleet electric van at Gahanga Station" },
     ],
   },
   {
