@@ -24,9 +24,11 @@ import crbcLineStringing from "@/assets/site-crbc-line-stringing.jpg";
 import crbcCrossarm from "@/assets/site-crbc-crossarm.jpg";
 import rentcoConnection from "@/assets/rentco-transformer-connection.jpeg.asset.json";
 import rentcoCabling from "@/assets/rentco-transformer-cabling.jpeg.asset.json";
-import profileEcofleet from "@/assets/profile-ecofleet.jpg";
-import ecofleetChargingDepot from "@/assets/ecofleet-gahanga-charging-depot.jpeg.asset.json";
-import ecofleetChargingBays from "@/assets/ecofleet-gahanga-charging-bays.jpeg.asset.json";
+import ecofleetDepotOverview from "@/assets/ecofleet-gahanga-depot-overview.jpeg.asset.json";
+import ecofleetElectricBus from "@/assets/ecofleet-gahanga-electric-bus.jpeg.asset.json";
+import ecofleetTransformerWorks from "@/assets/ecofleet-gahanga-transformer-works.jpeg.asset.json";
+import ecofleetChargingCanopies from "@/assets/ecofleet-gahanga-charging-canopies.jpeg.asset.json";
+import ecofleetPowerConnection from "@/assets/ecofleet-gahanga-power-connection.jpeg.asset.json";
 import ecorideNyarutaramaWorks from "@/assets/ecoride-nyarutarama-canopy-works.jpeg.asset.json";
 import ecorideNyarutaramaCompleted from "@/assets/ecoride-nyarutarama-completed-charger.jpeg.asset.json";
 import ecorideNyarutaramaVehicles from "@/assets/ecoride-nyarutarama-vehicles-charging.jpeg.asset.json";
@@ -193,9 +195,11 @@ const operations: SiteOperation[] = [
     desc: "African Energy Hub is undertaking the installation of a 120 kW DC EV charging station for EcoFleet at Gahanga Station. The project also includes the supply of 630 kVA and 400 kVA transformers to support the charging station and future capacity expansion.",
     period: "November 2026",
     photos: [
-      { src: profileEcofleet, alt: "African Energy Hub team installing EV charging infrastructure at the EcoFleet Gahanga Station" },
-      { src: ecofleetChargingDepot.url, alt: "EV chargers beneath the electrical bus charging depot canopy at EcoFleet Gahanga Station" },
-      { src: ecofleetChargingBays.url, alt: "EcoFleet Gahanga charging bays with EV chargers and electric buses at the depot" },
+      { src: ecofleetDepotOverview.url, alt: "EcoFleet Gahanga electrical bus charging depot with EV chargers, transformers and marked parking bays" },
+      { src: ecofleetElectricBus.url, alt: "Blue EcoFleet electric bus beside the charging canopy and transformer equipment at Gahanga Station" },
+      { src: ecofleetTransformerWorks.url, alt: "African Energy Hub technician working beside transformers and electrical control cabinets at EcoFleet Gahanga Station" },
+      { src: ecofleetChargingCanopies.url, alt: "EcoFleet EV charging canopies, transformers and charging equipment at Gahanga Station" },
+      { src: ecofleetPowerConnection.url, alt: "Medium-voltage poles, transformer and EV charger beside an EcoFleet electric van at Gahanga Station" },
     ],
   },
   {
