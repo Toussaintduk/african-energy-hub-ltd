@@ -15,7 +15,7 @@ export const CHRISTMAS: YearlyWindow = { from: { month: 12, day: 1 }, to: { mont
 export const NEW_YEAR: YearlyWindow = { from: { month: 1, day: 1 }, to: { month: 1, day: 10 } };
 
 /** First-anniversary popup and the menu's news button. One-off: change these dates for a new announcement. */
-export const ANNIVERSARY: FixedWindow = { from: "2026-12-15", to: "2027-01-13" };
+export const ANNIVERSARY: FixedWindow = { from: "2026-12-15", to: "2027-01-24" };
 
 const parseDay = (value: string) => {
   const [year, month, day] = value.split("-").map(Number);
