@@ -37,6 +37,10 @@ import ecorideRemeraBay from "@/assets/ecoride-remera-charging-bay.jpeg.asset.js
 import profileAbundioHub from "@/assets/profile-abundio-hub.jpg";
 import profileAbundioGrid from "@/assets/profile-abundio-grid.jpg";
 import profileAbundioCanopy from "@/assets/profile-abundio-canopy.jpg";
+import abundioChargerWiring from "@/assets/abundio-ev-charger-wiring.jpeg.asset.json";
+import abundioSiteOverview from "@/assets/abundio-rugando-site-overview.jpeg.asset.json";
+import abundioCanopyInstallation from "@/assets/abundio-solar-canopy-installation.jpeg.asset.json";
+import abundioChargerInstallation from "@/assets/abundio-ev-charger-installation.jpeg.asset.json";
 
 type SiteOperation = {
   client: string;
@@ -224,6 +228,10 @@ const operations: SiteOperation[] = [
       { src: profileAbundioHub, alt: "Electrical works beneath the solar canopy at the Abundio Energy Africa EV Charging Hub" },
       { src: profileAbundioGrid, alt: "Medium-voltage power infrastructure at the Abundio Energy Africa hub in Rugando" },
       { src: profileAbundioCanopy, alt: "Solar canopy construction at the Abundio Energy Africa EV Charging Hub" },
+      { src: abundioChargerWiring.url, alt: "African Energy Hub technicians connecting EV chargers beneath the solar canopy at the Abundio Energy Africa hub" },
+      { src: abundioSiteOverview.url, alt: "Wide view of the Abundio Energy Africa EV charging hub and solar canopies in Rugando" },
+      { src: abundioCanopyInstallation.url, alt: "EV chargers and electrical equipment being installed beneath the solar canopies at the Abundio hub" },
+      { src: abundioChargerInstallation.url, alt: "Solar canopies, EV chargers and installation materials at the Abundio Energy Africa charging hub" },
     ],
   },
 ];
